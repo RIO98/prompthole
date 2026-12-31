@@ -114,7 +114,7 @@ describe('atomic JsonDoc & vetPatterns boot safety', () => {
     const res = await vetPatterns([{ pattern: unique }], { bootMs: 0, perPatternMs: 50 });
     assert.equal(res.size, 0);
     // subsequent call with real timeout still vets it cleanly
-    const res2 = await vetPatterns([{ pattern: '(b+)+$' }], { bootMs: 5000, perPatternMs: 200 });
+    const res2 = await vetPatterns([{ pattern: '((a+)+)$' }], { bootMs: 5000, perPatternMs: 200 });
     assert.deepEqual([...res2], [0]);
   });
 });
